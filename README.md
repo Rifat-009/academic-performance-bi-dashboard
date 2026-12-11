@@ -30,9 +30,15 @@ Open `http://localhost:3000`.
 
 ## Free Deployment to GitHub Pages
 
-This repository includes `.github/workflows/deploy.yml` configured with relative Vite asset paths (`base: './'`).
+> **Important:** Do **not** select `/ (root)` under "Deploy from a branch"—that serves the uncompiled Vite source `index.html` and results in a blank page. Use either option below instead:
 
-1. Push this repository to GitHub on the `main` branch.
-2. Open your repository **Settings → Pages**.
-3. Under **Build and deployment → Source**, select **GitHub Actions**.
-4. Every push to `main` automatically type-checks, builds, and publishes your live dashboard at `https://<your-username>.github.io/<your-repo>/` for free.
+### Option A: Automatic Deployment via GitHub Actions (Recommended)
+1. Push this repository to GitHub (`main` or `master`).
+2. Open **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+4. The workflow in `.github/workflows/deploy.yml` automatically builds and deploys `dist/` on every push.
+
+### Option B: Manual Branch Deployment via `/docs`
+1. Run `npm run build:docs` (already pre-built in `/docs`) and push to GitHub.
+2. Open **Settings → Pages**.
+3. Under **Source**, choose **Deploy from a branch**, select **`main`** and folder **`/docs`**, then click **Save**.
