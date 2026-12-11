@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Student Academic Performance BI Dashboard Interface Preview">
+  <rect width="1200" height="675" rx="12" fill="#F5F7FB" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- Left Dark Navy Sidebar -->
+  <rect x="0" y="0" width="224" height="675" rx="12" fill="#142B4A"/>
+  <rect x="212" y="0" width="12" height="675" fill="#142B4A"/>
+
+  <g font-family="Plus Jakarta Sans, Segoe UI, system-ui, sans-serif">
+    <text x="24" y="34" fill="#FFFFFF" font-size="15" font-weight="700">Academic BI</text>
+    <line x1="0" y1="52" x2="224" y2="52" stroke="#FFFFFF" stroke-opacity="0.12"/>
+
+    <text x="24" y="80" fill="#94A3B8" font-size="10" font-weight="600">DATA SOURCE</text>
+    <text x="28" y="104" fill="#E2E8F0" font-size="12" font-weight="500">Dataset &amp; Power Query</text>
+
+    <text x="24" y="142" fill="#94A3B8" font-size="10" font-weight="600">REPORT PAGES</text>
+    <rect x="14" y="152" width="196" height="32" rx="6" fill="#2563EB"/>
+    <text x="28" y="172" fill="#FFFFFF" font-size="12" font-weight="600">1. Executive Overview</text>
+    <text x="28" y="206" fill="#E2E8F0" font-size="12" font-weight="500">2. Performance Analysis</text>
+    <text x="28" y="238" fill="#E2E8F0" font-size="12" font-weight="500">3. Performance Factors</text>
+    <text x="28" y="270" fill="#E2E8F0" font-size="12" font-weight="500">4. Student Group Analysis</text>
+    <text x="28" y="302" fill="#E2E8F0" font-size="12" font-weight="500">5. Key Insights &amp; Support</text>
+
+    <text x="24" y="344" fill="#94A3B8" font-size="10" font-weight="600">EXPORT &amp; POWER BI</text>
+    <text x="28" y="368" fill="#E2E8F0" font-size="12" font-weight="500">Record Explorer &amp; Export</text>
+    <text x="28" y="400" fill="#E2E8F0" font-size="12" font-weight="500">Power BI Spec (.pbix)</text>
+
+    <line x1="0" y1="620" x2="224" y2="620" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="24" y="644" fill="#FFFFFF" font-size="11" font-weight="600">Uploaded Dataset (.csv/.xlsx)</text>
+    <text x="24" y="660" fill="#94A3B8" font-size="10">100% Client-Side · IndexedDB</text>
+  </g>
+
+  <!-- Top Bar -->
+  <rect x="224" y="0" width="976" height="52" fill="#FFFFFF"/>
+  <line x1="224" y1="52" x2="1200" y2="52" stroke="#E2E8F0"/>
+  <text x="248" y="31" fill="#142B4A" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">Student Academic Performance  /  Executive Overview</text>
+  <rect x="1032" y="11" width="144" height="30" rx="6" fill="#142B4A"/>
+  <text x="1052" y="30" fill="#FFFFFF" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">Save PNG Screenshot</text>
+
+  <!-- Slicer Bar -->
+  <rect x="244" y="68" width="936" height="44" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <g font-family="Segoe UI, system-ui, sans-serif" font-size="11">
+    <rect x="256" y="76" width="126" height="28" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="266" y="94" fill="#64748B">Gender: <tspan fill="#1F2937" font-weight="600">All</tspan></text>
+    <rect x="390" y="76" width="136" height="28" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="400" y="94" fill="#64748B">Subject: <tspan fill="#1F2937" font-weight="600">All</tspan></text>
+    <rect x="534" y="76" width="136" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="544" y="94" fill="#142B4A" font-weight="600">School: Selected</text>
+
+    <rect x="896" y="76" width="84" height="28" rx="5" fill="#F0FDFA" stroke="#0F766E"/>
+    <text x="910" y="94" fill="#0F766E" font-weight="600">Labels On</text>
+    <rect x="988" y="76" width="84" height="28" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="1001" y="94" fill="#1F2937" font-weight="500">Bookmarks</text>
+    <rect x="1080" y="76" width="88" height="28" rx="5" fill="#142B4A"/>
+    <text x="1093" y="94" fill="#FFFFFF" font-weight="600">Reset Filters</text>
+  </g>
+
+  <!-- Title -->
+  <text x="244" y="138" fill="#142B4A" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">ACADEMIC PERFORMANCE – EXECUTIVE OVERVIEW</text>
+  <text x="955" y="138" fill="#64748B" font-family="Segoe UI, sans-serif" font-size="11">Illustrative Layout Architecture</text>
+
+  <!-- 6 KPI Cards -->
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <rect x="244" y="152" width="146" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="256" y="172" fill="#64748B" font-size="10">Total Students</text>
+    <text x="256" y="202" fill="#142B4A" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">DISTINCT</text>
+    <text x="256" y="218" fill="#64748B" font-size="9">Auto ID or COUNTROWS</text>
+
+    <rect x="402" y="152" width="146" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="414" y="172" fill="#64748B" font-size="10">Average Grade</text>
+    <text x="414" y="202" fill="#2563EB" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">MEAN</text>
+    <text x="414" y="218" fill="#64748B" font-size="9">With Median &amp; Std Dev</text>
+
+    <rect x="560" y="152" width="146" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="572" y="172" fill="#64748B" font-size="10">Highest Grade</text>
+    <text x="572" y="202" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">MAX</text>
+    <text x="572" y="218" fill="#64748B" font-size="9">75th Percentile (Q3)</text>
+
+    <rect x="718" y="152" width="146" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="730" y="172" fill="#64748B" font-size="10">Lowest Grade</text>
+    <text x="730" y="202" fill="#B45309" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">MIN</text>
+    <text x="730" y="218" fill="#64748B" font-size="9">25th Percentile (Q1)</text>
+
+    <rect x="876" y="152" width="146" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="888" y="172" fill="#64748B" font-size="10">Higher Tier</text>
+    <text x="888" y="202" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">HIGH %</text>
+    <text x="888" y="218" fill="#64748B" font-size="9">Click to cross-filter</text>
+
+    <rect x="1034" y="152" width="146" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="1046" y="172" fill="#64748B" font-size="10">Support Watch</text>
+    <text x="1046" y="202" fill="#DC2626" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">LOW %</text>
+    <text x="1046" y="218" fill="#64748B" font-size="9">Click to cross-filter</text>
+  </g>
+
+  <!-- Row 1 Charts: Histogram + Donut -->
+  <rect x="244" y="244" width="600" height="206" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="262" y="268" fill="#142B4A" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Overall Academic Grade Distribution</text>
+  <text x="262" y="284" fill="#64748B" font-family="Segoe UI, sans-serif" font-size="10">Auto-binned histogram color-coded by configured grading thresholds</text>
+  <g transform="translate(274, 300)">
+    <line x1="0" y1="120" x2="540" y2="120" stroke="#E2E8F0"/>
+    <line x1="0" y1="80" x2="540" y2="80" stroke="#F1F5F9" stroke-dasharray="3 3"/>
+    <line x1="0" y1="40" x2="540" y2="40" stroke="#F1F5F9" stroke-dasharray="3 3"/>
+    <rect x="18" y="92" width="44" height="28" rx="3" fill="#DC2626"/>
+    <rect x="78" y="74" width="44" height="46" rx="3" fill="#DC2626"/>
+    <rect x="138" y="54" width="44" height="66" rx="3" fill="#2563EB"/>
+    <rect x="198" y="28" width="44" height="92" rx="3" fill="#2563EB"/>
+    <rect x="258" y="16" width="44" height="104" rx="3" fill="#2563EB"/>
+    <rect x="318" y="34" width="44" height="86" rx="3" fill="#2563EB"/>
+    <rect x="378" y="48" width="44" height="72" rx="3" fill="#0F766E"/>
+    <rect x="438" y="68" width="44" height="52" rx="3" fill="#0F766E"/>
+    <rect x="498" y="96" width="32" height="24" rx="3" fill="#0F766E"/>
+  </g>
+
+  <rect x="860" y="244" width="320" height="206" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="878" y="268" fill="#142B4A" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Performance Category Split</text>
+  <text x="878" y="284" fill="#64748B" font-family="Segoe UI, sans-serif" font-size="10">Interactive cross-filtering donut chart</text>
+  <!-- Donut Ring -->
+  <g transform="translate(952, 362)">
+    <circle r="48" fill="none" stroke="#2563EB" stroke-width="20"/>
+    <circle r="48" fill="none" stroke="#0F766E" stroke-width="20" stroke-dasharray="110 302" stroke-dashoffset="0" transform="rotate(-90)"/>
+    <circle r="48" fill="none" stroke="#DC2626" stroke-width="20" stroke-dasharray="58 302" stroke-dashoffset="-244" transform="rotate(-90)"/>
+  </g>
+  <g font-family="Segoe UI, sans-serif" font-size="11" transform="translate(1030, 336)">
+    <rect x="0" y="0" width="10" height="10" rx="2" fill="#0F766E"/>
+    <text x="16" y="9" fill="#1F2937">High Tier</text>
+    <rect x="0" y="24" width="10" height="10" rx="2" fill="#2563EB"/>
+    <text x="16" y="33" fill="#1F2937">Moderate</text>
+    <rect x="0" y="48" width="10" height="10" rx="2" fill="#DC2626"/>
+    <text x="16" y="57" fill="#1F2937">Low Tier</text>
+  </g>
+
+  <!-- Row 2 Charts: Group Bar + Box Plot / Correlation Preview -->
+  <rect x="244" y="466" width="460" height="188" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="262" y="490" fill="#142B4A" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Average Grade by Student Group</text>
+  <text x="262" y="506" fill="#64748B" font-family="Segoe UI, sans-serif" font-size="10">Sortable horizontal comparison with overall benchmark line</text>
+  <g transform="translate(330, 522)" font-family="Segoe UI, sans-serif" font-size="10" fill="#475569">
+    <text x="-66" y="15">Cohort A</text><rect x="0" y="4" width="320" height="16" rx="3" fill="#2563EB"/>
+    <text x="-66" y="45">Cohort B</text><rect x="0" y="34" width="286" height="16" rx="3" fill="#2563EB"/>
+    <text x="-66" y="75">Cohort C</text><rect x="0" y="64" width="248" height="16" rx="3" fill="#64748B"/>
+    <text x="-66" y="105">Cohort D</text><rect x="0" y="94" width="212" height="16" rx="3" fill="#64748B"/>
+    <line x1="266" y1="0" x2="266" y2="116" stroke="#142B4A" stroke-width="1.5" stroke-dasharray="4 3"/>
+  </g>
+
+  <rect x="720" y="466" width="460" height="188" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="738" y="490" fill="#142B4A" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Box-and-Whisker &amp; Correlation Engine</text>
+  <text x="738" y="506" fill="#64748B" font-family="Segoe UI, sans-serif" font-size="10">Pages 2–3: Quartiles, outliers, Pearson r heatmap, and OLS trendlines</text>
+  <g transform="translate(765, 524)">
+    <!-- 4 mini boxplots -->
+    <g stroke="#142B4A" stroke-width="1.5">
+      <line x1="40" y1="14" x2="40" y2="102"/><rect x="24" y="32" width="32" height="44" rx="3" fill="#DBEAFE" stroke="#2563EB"/><line x1="24" y1="52" x2="56" y2="52" stroke="#142B4A" stroke-width="2"/>
+      <line x1="130" y1="22" x2="130" y2="108"/><rect x="114" y="40" width="32" height="46" rx="3" fill="#DBEAFE" stroke="#2563EB"/><line x1="114" y1="62" x2="146" y2="62" stroke="#142B4A" stroke-width="2"/>
+      <line x1="220" y1="10" x2="220" y2="96"/><rect x="204" y="26" width="32" height="42" rx="3" fill="#DBEAFE" stroke="#2563EB"/><line x1="204" y1="45" x2="236" y2="45" stroke="#142B4A" stroke-width="2"/>
+      <line x1="310" y1="28" x2="310" y2="112"/><rect x="294" y="48" width="32" height="44" rx="3" fill="#DBEAFE" stroke="#2563EB"/><line x1="294" y1="70" x2="326" y2="70" stroke="#142B4A" stroke-width="2"/>
+    </g>
+    <circle cx="130" cy="116" r="3" fill="#DC2626"/>
+    <circle cx="310" cy="18" r="3" fill="#0F766E"/>
+  </g>
+</svg>

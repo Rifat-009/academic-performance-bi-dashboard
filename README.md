@@ -1,44 +1,218 @@
+<div align="center">
+
+![Student Academic Performance BI Dashboard Banner](./assets/readme/hero-banner.svg)
+
 # Student Academic Performance Analysis — Interactive BI Dashboard
 
-An interactive, five-page corporate Business Intelligence dashboard built with React, TypeScript, Tailwind CSS, Recharts, and SheetJS. Runs 100% client-side with zero paid APIs, zero server dependencies, and automatic GitHub Pages deployment.
+**A schema-driven, five-page corporate Business Intelligence platform for inspecting, cleaning, analyzing, and modeling student academic performance datasets—built for zero-cost static deployment and seamless Microsoft Power BI Desktop integration.**
 
-## Key Capabilities
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)](https://rifat-009.github.io/Dataset_Analyzer/)
+[![React](https://img.shields.io/badge/React_19-142B4A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-142B4A?style=for-the-badge&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-0F766E?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Power BI Companion](https://img.shields.io/badge/Power_BI-DAX_%26_M_Export-F59E0B?style=for-the-badge&logo=powerbi&logoColor=white)](#power-bi-desktop-pbix-companion-exports)
 
-- **Zero-Fabrication Ingestion**: Upload local `.csv`, `.xlsx`, or `.xls` files—or fetch live public CSV datasets directly from GitHub Raw URLs or published Google Sheets CSV links (free, no API keys required).
-- **Non-Destructive Power Query Prep**: Automatic schema profiling, duplicate detection, missing-value diagnostics, whitespace/casing normalization, Excel sheet switching, and scale-aware performance thresholds.
-- **Five Cross-Filtered Dashboard Pages**:
-  1. **Executive Overview** — 6 dynamic KPI cards, grade histogram, cross-filtering tier donut, and group benchmarks.
-  2. **Performance Analysis** — Interactive Box-and-Whisker plot, 100% stacked tier splits, school/subject comparisons, and drill-through summary matrix.
-  3. **Performance Factors** — Pearson `r` correlation matrix heatmap and interactive scatter plots with linear regression trendlines (`r` & `R²`).
-  4. **Student Group Analysis** — Demographic distributions, derived age cohorts, and PII-safe drill-through views.
-  5. **Key Insights & Support** — Data-calculated highlights, interactive What-If threshold simulator, and operational watchlist.
-- **Free Browser APIs & Exports**:
-  - Automatic session persistence via **IndexedDB** (reopening preserves your uploaded dataset & cleaning config).
-  - **Custom Bookmarks Manager** saved in `localStorage` + shareable filter state.
-  - **One-click PNG Portfolio Screenshot** export per page.
-  - **Cleaned / Filtered Data Export** to `.xlsx` or `.csv`.
-  - **Power BI Desktop (`.pbix`) Companion Export**: Auto-generated `_Measures.dax`, `PowerQuery_Transformations.pq`, and downloadable `StudentPerformance_PowerBI_Theme.json`.
+[Live Application](https://rifat-009.github.io/Dataset_Analyzer/) · [Architecture](#architecture--data-pipeline) · [Dashboard Pages](#five-interactive-dashboard-pages) · [Power BI Exports](#power-bi-desktop-pbix-companion-exports) · [Local Setup](#local-development--deployment)
 
-## Local Development
+</div>
+
+---
+
+## Overview
+
+I designed and engineered this application as a full-featured **Data Analyst & Business Intelligence portfolio project** modeled on executive university reporting suites. Rather than hardcoding static charts around a single toy spreadsheet, the analytics engine dynamically profiles **any real CSV or Excel student performance dataset** uploaded by the user (or fetched directly from a public GitHub Raw / Google Sheets CSV URL), automatically maps valid numeric and categorical fields, enforces strict non-fabrication guarantees, and generates dataset-specific **Power BI Desktop** modeling artifacts.
+
+### Core Analytical Principles
+
+- **Strict Schema Grounding (Zero Fabrication):** Never invents missing columns, never generates synthetic student rows, and automatically excludes visuals for variables absent from the uploaded file (e.g., attendance or study hours).
+- **Accurate Grain Detection:** Uses `DISTINCTCOUNT` only when a verified unique student identifier exists; otherwise switches transparently to `COUNTROWS` (`Total Records`) and detects multi-record-per-student tables.
+- **Association vs. Causation Discipline:** Computes exact Pearson correlation coefficients ($r$), shared variance ($R^2$), and ordinary least squares (OLS) regression trendlines while framing all numeric relationships strictly as observed statistical associations.
+- **Privacy-First Drill-Through:** Automatically identifies personally identifiable columns (names, emails, phone numbers, addresses) and masks them in drill-through and record-explorer tables by default.
+
+---
+
+## Interface & Layout Preview
+
+<div align="center">
+
+![Dashboard Interface Architecture Preview](./assets/readme/dashboard-preview.svg)
+
+*Corporate 16:9 Power BI-inspired layout featuring Dark Navy (`#142B4A`) navigation, synchronized multi-select slicers, tabular monospace KPIs, cross-filtering charts, and one-click 2× PNG portfolio screenshot export.*
+
+</div>
+
+---
+
+## Architecture & Data Pipeline
+
+<div align="center">
+
+![End-to-End Client-Side BI Pipeline Architecture](./assets/readme/architecture-flow.svg)
+
+</div>
+
+Everything runs **100% client-side in the browser** with zero backend infrastructure or paid API keys:
+
+| Layer | Implementation | Purpose |
+| :--- | :--- | :--- |
+| **Ingestion** | `xlsx` (SheetJS) + CORS Fetch Normalizer | Parses local `.csv`, `.tsv`, `.xlsx`, `.xls` workbooks (including multi-sheet switching) and converts GitHub `blob/` or Google Sheets share links into direct CSV streams. |
+| **Preparation** | Non-Destructive Cleaning Pipeline | Keeps raw source rows immutable while tracking trimmed cells, standardized casing, exact duplicate removal, missing numeric handling, and scale-aware grading cutoffs. |
+| **Persistence** | Browser `IndexedDB` + `localStorage` | Preserves uploaded workbooks and Power Query settings across reloads locally, plus stores custom named view bookmarks. |
+| **Statistical Core** | Custom TypeScript Math Engine | Computes mean, median, sample standard deviation, quartiles (Q1/Q3), Tukey 1.5×IQR outlier fences, adaptive histograms, Pearson $r$ matrices, and linear regression lines. |
+| **Visualization** | Recharts + Bespoke SVG Charts | Renders cross-filtered histograms, donuts, grouped/stacked bars, custom interactive Box-and-Whisker plots, and diverging correlation heatmaps. |
+| **Exports** | `modern-screenshot` + SheetJS + Blob API | Exports high-DPI 2× PNG page screenshots, cleaned/filtered `.xlsx` & `.csv` files, `_Measures.dax`, `PowerQuery_Transformations.pq`, and Power BI Theme `.json`. |
+
+---
+
+## Five Interactive Dashboard Pages
+
+### 0. Dataset Inspection & Power Query Preparation
+- Audits original vs. cleaned row counts, column types (`Numeric`, `Categorical`, `Identifier`, `Date`), missingness percentages, and exact duplicates.
+- Allows overriding Primary Academic Grade, Unique Student ID, column data types, active columns, and Performance Category rules (`Scale Auto` for 4.0 / 5.0 / 20-point / 100-point scales, `Quartiles Q1/Q3`, `Custom Cutoffs`, or `Disabled`).
+- Provides instant side-by-side **Cleaned Output vs. Original Source** table preview and direct cleaned `.xlsx` export.
+
+### 1. Academic Performance — Executive Overview
+- **6 Dynamic KPI Cards:** Total Students (or Total Records), Average Grade (with Median & SD), Highest Grade (with Q3), Lowest Grade (with Q1), Higher Performance Count/Share, and Lower Performance Support Watch.
+- **Interactive Visuals:** Threshold-colored Grade Distribution Histogram, cross-filtering Performance Category Donut, sortable Average Grade by Student Group horizontal bar chart (with overall average reference line), and Mean vs. Median secondary benchmark chart.
+- **Toolbar Controls:** Multi-select searchable dropdown slicers, Chart Data Labels toggle (`On/Off`), Saved Bookmarks manager, and **Reset Filters**.
+
+### 2. Student Academic Performance
+- **Interactive SVG Box-and-Whisker Plot:** Displays Min, Q1, Median, Mean diamond, Q3, Max, Tukey whiskers, and statistical outliers per group with report-page hover tooltips and click-to-cross-filter.
+- **100% Stacked Tier Breakdown:** Compares High / Moderate / Low proportions across subjects, schools, or selected cohorts.
+- **Academic Performance Summary Matrix:** Compact tabular grid with variance vs. overall mean, conditional color + text status indicators, and one-click **Drill Through** into any cohort.
+
+### 3. Factors Associated with Student Performance
+- **Pearson Correlation Matrix Heatmap:** Interactive diverging color matrix (`#DC2626` negative ↔ `#FFFFFF` neutral ↔ `#1E40AF` positive) across all real numeric variables; clicking any cell focuses that variable pair below.
+- **Scatter Plots with OLS Trendlines:** Automatically prioritizes real predictors (such as study time, attendance, or previous grades when present) and displays exact $r$ and $R^2$ values.
+- **Categorical Background Comparison:** Evaluates group-level average grade differences across real demographic/background attributes.
+
+### 4. Student Profile & Performance Comparison
+- Automatically renders demographic composition donuts and average grade comparisons for detected attributes (such as Gender, School/Institution, and an auto-derived `Age Group` cohort when a numeric Age column is present).
+- Includes a **Drill-Through Directory** opening a dedicated detail page with local cohort KPIs, score distribution, and a PII-masked advising table sorted by lowest grade first.
+
+### 5. Academic Insights & Performance Monitoring
+- **Dynamic Data-Calculated Insight Cards:** Automatically identifies overall standing, highest-performing cohort, group requiring attention, and strongest observed numeric association (requiring $n \ge 3$ per group to avoid single-row noise).
+- **Interactive What-If Threshold Simulator:** Live policy sliders to test how adjusting High Performance and Academic Support cutoffs impacts cohort volumes in real time, with one-click **Apply Cutoffs to Dashboard**.
+- **Operational Watchlist & Data-Supported Actions:** Concise, metric-bound institutional actions derived strictly from active filtered measures.
+
+---
+
+## Power BI Desktop (`.pbix`) Companion Exports
+
+Inside the **Power BI Spec (.pbix)** tab, every artifact is generated dynamically using your uploaded file's exact table and column names:
+
+1. **`_Measures.dax`:** Complete dedicated measure table using `VAR`/`RETURN`, `DIVIDE`, `ALLSELECTED`, `SELECTEDVALUE`, `ISFILTERED`, and conditional formatting HEX color measures (`Performance Status Color`).
+2. **`PowerQuery_Transformations.pq`:** Copy-ready Power Query M script mirroring your source type (`.csv` or `.xlsx`), column types, whitespace/casing normalization, deduplication, null validation, and conditional `Performance Category` column.
+3. **`StudentPerformance_PowerBI_Theme.json`:** Downloadable corporate theme JSON ready for **View → Themes → Browse for themes** in Power BI Desktop using the exact 10-color corporate palette.
+4. **5-Page Build Blueprint:** Visual-by-visual field mappings, Edit Interactions configuration, Reset Filters bookmark steps, Report-Page Tooltip setup, and Drill-Through configuration.
+
+---
+
+## Corporate Design System
+
+| Token | Hex | Role |
+| :--- | :--- | :--- |
+| Dark Navy | `#142B4A` | Sidebar navigation, primary headings, benchmark lines |
+| Primary Blue | `#2563EB` | Active controls, primary bars, moderate tier |
+| Light Blue | `#DBEAFE` | Box plot IQR fill, subtle selection tint |
+| Teal | `#0F766E` | High performance, positive variance |
+| Canvas | `#F5F7FB` | Neutral dashboard background |
+| Surface | `#FFFFFF` | Flat single-elevation visual containers |
+| Main Text | `#1F2937` | Primary body and table typography |
+| Secondary Text | `#64748B` | Captions, axis labels, metadata |
+| Warning | `#F59E0B` | Moderate/watch attention indicators |
+| Low Performance | `#DC2626` | Academic support threshold & negative variance |
+
+**Typography:** `Plus Jakarta Sans` (display & headings), `DM Sans` (body & controls), and `JetBrains Mono` with `tabular-nums` (all KPIs, percentages, and data grid metrics).
+
+---
+
+## Project Structure
+
+```text
+.
+├── .github/workflows/deploy.yml   # Automated GitHub Pages CI/CD pipeline
+├── assets/readme/                 # Crisp SVG banner, layout preview & architecture visuals
+├── public/.nojekyll               # Disables Jekyll processing for Vite asset bundles
+├── src/
+│   ├── components/
+│   │   ├── BoxPlotChart.tsx       # Custom responsive SVG Box-and-Whisker chart
+│   │   ├── CorrelationHeatmap.tsx # Interactive Pearson r diverging heatmap
+│   │   ├── CustomTooltip.tsx      # Power BI report-page hover tooltips
+│   │   ├── DataExplorerPage.tsx   # Searchable, sortable record grid + CSV/Excel export
+│   │   ├── DataInspectorPage.tsx  # Schema profiler & Power Query prep panel
+│   │   ├── DatasetUploadView.tsx  # Local file dropzone + public GitHub/Sheets URL loader
+│   │   ├── DrillThroughModal.tsx  # Cohort drill-through detail & PII-safe preview
+│   │   ├── ErrorBoundary.tsx      # Production recovery boundary
+│   │   ├── KpiCard.tsx            # Tabular metric callout cards
+│   │   ├── Page1Overview.tsx      # Page 1: Executive Overview
+│   │   ├── Page2Performance.tsx   # Page 2: Academic Performance Analysis
+│   │   ├── Page3Factors.tsx       # Page 3: Factors Associated with Performance
+│   │   ├── Page4Groups.tsx        # Page 4: Student Profile & Group Comparison
+│   │   ├── Page5Insights.tsx      # Page 5: Key Insights & What-If Simulator
+│   │   ├── PowerBiSpecPage.tsx    # DAX, Power Query M, Theme JSON & .pbix guide
+│   │   └── SlicerBar.tsx          # Dynamic slicers, Data Labels toggle & Bookmarks
+│   ├── types/analytics.ts         # Core TypeScript domain models
+│   ├── utils/
+│   │   ├── datasetEngine.ts       # CSV/Excel/URL ingestion, profiling & cleaning
+│   │   ├── exporters.ts           # Excel/CSV export & 2x PNG screenshot capture
+│   │   ├── powerBiGenerator.ts    # Dynamic DAX, Power Query M & Theme JSON generator
+│   │   ├── stats.ts               # Statistical aggregations, quartiles & OLS regression
+│   │   └── storage.ts             # IndexedDB session & localStorage bookmark storage
+│   ├── App.tsx                    # Workspace shell & synchronized filter state
+│   ├── index.css                  # Tailwind CSS v4 theme tokens & print rules
+│   └── main.tsx                   # Application entrypoint
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+---
+
+## Local Development & Deployment
+
+### Run Locally
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/Rifat-009/Dataset_Analyzer.git
+cd Dataset_Analyzer
+
+# 2. Install dependencies
 npm install
+
+# 3. Start the local dev server (http://localhost:3000)
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+### Available Scripts
 
-## Free Deployment to GitHub Pages
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts Vite development server on port `3000` |
+| `npm run lint` | Runs strict TypeScript type-checking (`tsc --noEmit`) |
+| `npm run build` | Builds optimized production bundle into `dist/` |
+| `npm run build:docs` | Builds static bundle into `docs/` for manual branch deployment |
+| `npm run preview` | Serves the production build locally for verification |
 
-> **Important:** Do **not** select `/ (root)` under "Deploy from a branch"—that serves the uncompiled Vite source `index.html` and results in a blank page. Use either option below instead:
+### Free Deployment to GitHub Pages
 
-### Option A: Automatic Deployment via GitHub Actions (Recommended)
-1. Push this repository to GitHub (`main` or `master`).
-2. Open **Settings → Pages**.
-3. Under **Build and deployment → Source**, choose **GitHub Actions**.
-4. The workflow in `.github/workflows/deploy.yml` automatically builds and deploys `dist/` on every push.
+1. Push commits to `main` (or `master`).
+2. Open **Settings → Pages** in your GitHub repository.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. The workflow in `.github/workflows/deploy.yml` automatically installs dependencies, runs `npm run lint`, builds `dist/`, and publishes to GitHub Pages.
 
-### Option B: Manual Branch Deployment via `/docs`
-1. Run `npm run build:docs` (already pre-built in `/docs`) and push to GitHub.
-2. Open **Settings → Pages**.
-3. Under **Source**, choose **Deploy from a branch**, select **`main`** and folder **`/docs`**, then click **Save**.
+---
+
+## Author
+
+**Arafatullah Rifat**  
+Data Analytics & Business Intelligence Portfolio  
+- GitHub: [@Rifat-009](https://github.com/Rifat-009)  
+- Live Project: [https://rifat-009.github.io/Dataset_Analyzer/](https://rifat-009.github.io/Dataset_Analyzer/)
+
+---
+
+## License
+
+This project is open-source and available under the [MIT License](https://opensource.org/licenses/MIT).

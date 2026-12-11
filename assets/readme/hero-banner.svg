@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Academic BI — Student Academic Performance Analysis Dashboard Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F223D"/>
+      <stop offset="55%" stop-color="#142B4A"/>
+      <stop offset="100%" stop-color="#1C3D6B"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="14" fill="url(#bgGrad)"/>
+
+  <!-- Subtle architectural grid lines -->
+  <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="80" x2="1200" y2="80"/>
+    <line x1="0" y1="160" x2="1200" y2="160"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="760" y1="0" x2="760" y2="320"/>
+    <line x1="920" y1="0" x2="920" y2="320"/>
+    <line x1="1080" y1="0" x2="1080" y2="320"/>
+  </g>
+
+  <!-- Left Content -->
+  <g font-family="Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif">
+    <text x="64" y="84" fill="#93C5FD" font-size="13" font-weight="600" letter-spacing="1.4">BUSINESS INTELLIGENCE &amp; ANALYTICS PORTFOLIO</text>
+    <text x="64" y="138" fill="#FFFFFF" font-size="38" font-weight="700">Student Academic Performance</text>
+    <text x="64" y="182" fill="#DBEAFE" font-size="34" font-weight="600">Interactive BI Dashboard</text>
+    <text x="64" y="226" fill="#CBD5E1" font-size="16" font-weight="400">Schema-driven CSV/Excel inspection, non-destructive Power Query prep, five cross-filtered</text>
+    <text x="64" y="249" fill="#CBD5E1" font-size="16" font-weight="400">analytical pages, What-If threshold modeling, and Power BI Desktop (.pbix) exports.</text>
+    <text x="64" y="288" fill="#94A3B8" font-size="13" font-weight="500">React 19 · TypeScript · Tailwind CSS · Recharts · SheetJS · Power BI DAX &amp; M</text>
+  </g>
+
+  <!-- Right Minimalist Data Visual Motif -->
+  <g transform="translate(805, 56)">
+    <rect width="335" height="208" rx="10" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <text x="20" y="30" fill="#DBEAFE" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">Grade Distribution &amp; Benchmark</text>
+    <line x1="20" y1="42" x2="315" y2="42" stroke="#FFFFFF" stroke-opacity="0.1"/>
+
+    <!-- Histogram bars -->
+    <rect x="26" y="136" width="26" height="44" rx="3" fill="#DC2626" fill-opacity="0.88"/>
+    <rect x="62" y="112" width="26" height="68" rx="3" fill="#F59E0B" fill-opacity="0.9"/>
+    <rect x="98" y="82" width="26" height="98" rx="3" fill="url(#barGrad)"/>
+    <rect x="134" y="64" width="26" height="116" rx="3" fill="url(#barGrad)"/>
+    <rect x="170" y="76" width="26" height="104" rx="3" fill="url(#barGrad)"/>
+    <rect x="206" y="92" width="26" height="88" rx="3" fill="url(#tealGrad)"/>
+    <rect x="242" y="108" width="26" height="72" rx="3" fill="url(#tealGrad)"/>
+    <rect x="278" y="130" width="26" height="50" rx="3" fill="url(#tealGrad)"/>
+
+    <!-- Mean reference line -->
+    <line x1="20" y1="100" x2="315" y2="100" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <line x1="20" y1="180" x2="315" y2="180" stroke="#FFFFFF" stroke-opacity="0.25"/>
+  </g>
+</svg>
