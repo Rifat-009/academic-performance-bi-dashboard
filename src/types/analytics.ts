@@ -113,6 +113,10 @@ export type DashboardPageId =
   | 'factors'
   | 'groups'
   | 'insights'
+  | 'ml_simulator'
+  | 'ab_tester'
+  | 'pivot_builder'
+  | 'risk_triage'
   | 'explorer'
   | 'powerbi_spec';
 

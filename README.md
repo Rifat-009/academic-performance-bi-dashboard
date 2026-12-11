@@ -97,6 +97,17 @@ Everything runs **100% client-side in the browser** with zero backend infrastruc
 
 ---
 
+## Advanced Analytics Suite
+
+In addition to the five core BI pages, the platform includes four self-service statistical and predictive modules running 100% client-side:
+
+- **ML Grade Prediction Simulator:** Trains a Ridge-regularized multiple linear regression model with one-hot categorical encoding and 80/20 holdout validation (`Test R²`, `RMSE`, `MAE`) directly on your uploaded dataset—automatically prioritizing Study Hours, Absences, and Parental Education when present—with interactive scenario sliders, 95% prediction intervals, factor contribution bars, and an Actual vs. Predicted validation scatter plot.
+- **Statistical Hypothesis Tester (A/B Cohort Comparison):** Runs an exact Welch’s two-sample *t*-test (`t`, Welch-Satterthwaite `df`, two-tailed `p-value`, 95% confidence interval, and Cohen’s *d* effect size) alongside a normalized distribution overlay between any two student cohorts.
+- **Ad-Hoc Pivot Table & Custom Chart Builder:** Self-service 1D/2D cross-tabulation supporting `Mean`, `Median`, `Count`, `Min`, `Max`, and `Std Dev` across heatmap-shaded matrices, grouped bars, line charts, and area charts, with direct Excel/CSV export.
+- **Outlier & Early-Warning Risk Triage:** Flags Tukey 1.5×IQR fence outliers, configurable Z-score anomalies, and steep grade drops (when prior grades exist) in a PII-protected advising queue exportable to `.xlsx` or `.csv`.
+
+---
+
 ## Power BI Desktop (`.pbix`) Companion Exports
 
 Inside the **Power BI Spec (.pbix)** tab, every artifact is generated dynamically using your uploaded file's exact table and column names:

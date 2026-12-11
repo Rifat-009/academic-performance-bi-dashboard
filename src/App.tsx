@@ -1,13 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   BarChart3,
+  Brain,
   Camera,
   Code2,
   Database,
   GitBranch,
+  Grid3X3,
   LayoutDashboard,
   Lightbulb,
   Menu,
+  Scale,
   Table2,
   Upload,
   Users,
@@ -43,6 +47,10 @@ import { Page2Performance } from './components/Page2Performance';
 import { Page3Factors } from './components/Page3Factors';
 import { Page4Groups } from './components/Page4Groups';
 import { Page5Insights } from './components/Page5Insights';
+import { PageMlSimulator } from './components/PageMlSimulator';
+import { PageAbTester } from './components/PageAbTester';
+import { PagePivotBuilder } from './components/PagePivotBuilder';
+import { PageRiskTriage } from './components/PageRiskTriage';
 import { DataExplorerPage } from './components/DataExplorerPage';
 import { DrillThroughModal } from './components/DrillThroughModal';
 import { PowerBiSpecPage } from './components/PowerBiSpecPage';
@@ -56,7 +64,7 @@ interface NavItem {
   id: DashboardPageId;
   label: string;
   shortLabel: string;
-  group: 'data' | 'pages' | 'export';
+  group: 'data' | 'pages' | 'advanced' | 'export';
   icon: React.ComponentType<{ className?: string }>;
 }
 
@@ -102,6 +110,34 @@ const NAV_ITEMS: NavItem[] = [
     shortLabel: 'Key Insights',
     group: 'pages',
     icon: Lightbulb,
+  },
+  {
+    id: 'ml_simulator',
+    label: 'ML Grade Simulator',
+    shortLabel: 'ML Simulator',
+    group: 'advanced',
+    icon: Brain,
+  },
+  {
+    id: 'ab_tester',
+    label: 'A/B Hypothesis Tester',
+    shortLabel: 'A/B Tester',
+    group: 'advanced',
+    icon: Scale,
+  },
+  {
+    id: 'pivot_builder',
+    label: 'Pivot & Chart Builder',
+    shortLabel: 'Pivot Builder',
+    group: 'advanced',
+    icon: Grid3X3,
+  },
+  {
+    id: 'risk_triage',
+    label: 'Outlier & Risk Triage',
+    shortLabel: 'Risk Triage',
+    group: 'advanced',
+    icon: AlertTriangle,
   },
   {
     id: 'explorer',
@@ -337,6 +373,10 @@ export default function App() {
     activePage === 'factors' ||
     activePage === 'groups' ||
     activePage === 'insights' ||
+    activePage === 'ml_simulator' ||
+    activePage === 'ab_tester' ||
+    activePage === 'pivot_builder' ||
+    activePage === 'risk_triage' ||
     activePage === 'explorer';
 
   const currentNavMeta = NAV_ITEMS.find((n) => n.id === activePage) ?? NAV_ITEMS[0];
@@ -398,6 +438,37 @@ export default function App() {
           </div>
           <div className="space-y-1">
             {NAV_ITEMS.filter((i) => i.group === 'pages').map((item) => {
+              const Icon = item.icon;
+              const active = activePage === item.id && !drillTarget;
+              const disabled = !dataset;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => handleSelectNav(item.id)}
+                  className={`w-full flex items-center gap-2.5 px-2.5 h-9 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
+                    disabled
+                      ? 'text-slate-500 cursor-not-allowed'
+                      : active
+                      ? 'bg-[#2563EB] text-white cursor-pointer'
+                      : 'text-slate-200 hover:bg-white/10 hover:text-white cursor-pointer'
+                  }`}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span className="truncate">{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
+          <div className="px-2.5 mb-2 text-[11px] font-medium text-slate-400">
+            Advanced Analytics
+          </div>
+          <div className="space-y-1">
+            {NAV_ITEMS.filter((i) => i.group === 'advanced').map((item) => {
               const Icon = item.icon;
               const active = activePage === item.id && !drillTarget;
               const disabled = !dataset;
@@ -649,6 +720,30 @@ export default function App() {
                       lowThreshold,
                     })
                   }
+                />
+              ) : activePage === 'ml_simulator' ? (
+                <PageMlSimulator
+                  dataset={dataset}
+                  filteredRows={filteredRows}
+                  filters={filters}
+                />
+              ) : activePage === 'ab_tester' ? (
+                <PageAbTester
+                  dataset={dataset}
+                  filteredRows={filteredRows}
+                  filters={filters}
+                />
+              ) : activePage === 'pivot_builder' ? (
+                <PagePivotBuilder
+                  dataset={dataset}
+                  filteredRows={filteredRows}
+                  filters={filters}
+                />
+              ) : activePage === 'risk_triage' ? (
+                <PageRiskTriage
+                  dataset={dataset}
+                  filteredRows={filteredRows}
+                  filters={filters}
                 />
               ) : activePage === 'explorer' ? (
                 <DataExplorerPage dataset={dataset} filteredRows={filteredRows} />
