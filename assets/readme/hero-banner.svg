@@ -32,8 +32,8 @@
     <text x="64" y="84" fill="#93C5FD" font-size="13" font-weight="600" letter-spacing="1.4">BUSINESS INTELLIGENCE &amp; ANALYTICS PORTFOLIO</text>
     <text x="64" y="138" fill="#FFFFFF" font-size="38" font-weight="700">Student Academic Performance</text>
     <text x="64" y="182" fill="#DBEAFE" font-size="34" font-weight="600">Interactive BI Dashboard</text>
-    <text x="64" y="226" fill="#CBD5E1" font-size="16" font-weight="400">Schema-driven CSV/Excel inspection, non-destructive Power Query prep, five cross-filtered</text>
-    <text x="64" y="249" fill="#CBD5E1" font-size="16" font-weight="400">analytical pages, What-If threshold modeling, and Power BI Desktop (.pbix) exports.</text>
+    <text x="64" y="226" fill="#CBD5E1" font-size="16" font-weight="400">Schema-driven CSV/Excel inspection, five cross-filtered BI pages, client-side ML grade forecasting,</text>
+    <text x="64" y="249" fill="#CBD5E1" font-size="16" font-weight="400">Welch A/B hypothesis testing, ad-hoc pivots, risk triage, and Power BI Desktop (.pbix) exports.</text>
     <text x="64" y="288" fill="#94A3B8" font-size="13" font-weight="500">React 19 · TypeScript · Tailwind CSS · Recharts · SheetJS · Power BI DAX &amp; M</text>
   </g>
 

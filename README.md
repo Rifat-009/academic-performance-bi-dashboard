@@ -4,7 +4,7 @@
 
 # Student Academic Performance Analysis — Interactive BI Dashboard
 
-**A schema-driven, five-page corporate Business Intelligence platform for inspecting, cleaning, analyzing, and modeling student academic performance datasets—built for zero-cost static deployment and seamless Microsoft Power BI Desktop integration.**
+**A schema-driven corporate Business Intelligence and predictive analytics platform for inspecting, cleaning, analyzing, and forecasting student academic performance datasets—featuring 5 executive BI pages, 4 client-side ML & statistical modules, zero-cost static GitHub Pages deployment, and Microsoft Power BI Desktop integration.**
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)](https://rifat-009.github.io/academic-performance-bi-dashboard/)
 [![React](https://img.shields.io/badge/React_19-142B4A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
@@ -12,7 +12,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-0F766E?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Power BI Companion](https://img.shields.io/badge/Power_BI-DAX_%26_M_Export-F59E0B?style=for-the-badge&logo=powerbi&logoColor=white)](#power-bi-desktop-pbix-companion-exports)
 
-[Live Application](https://rifat-009.github.io/academic-performance-bi-dashboard/) · [Architecture](#architecture--data-pipeline) · [Dashboard Pages](#five-interactive-dashboard-pages) · [Power BI Exports](#power-bi-desktop-pbix-companion-exports) · [Local Setup](#local-development--deployment)
+[Live Application](https://rifat-009.github.io/academic-performance-bi-dashboard/) · [Architecture](#architecture--data-pipeline) · [Core BI Pages](#five-interactive-dashboard-pages) · [Advanced Analytics](#advanced-analytics-suite) · [Power BI Exports](#power-bi-desktop-pbix-companion-exports) · [Local Setup](#local-development--deployment)
 
 </div>
 
@@ -58,9 +58,10 @@ Everything runs **100% client-side in the browser** with zero backend infrastruc
 | **Ingestion** | `xlsx` (SheetJS) + CORS Fetch Normalizer | Parses local `.csv`, `.tsv`, `.xlsx`, `.xls` workbooks (including multi-sheet switching) and converts GitHub `blob/` or Google Sheets share links into direct CSV streams. |
 | **Preparation** | Non-Destructive Cleaning Pipeline | Keeps raw source rows immutable while tracking trimmed cells, standardized casing, exact duplicate removal, missing numeric handling, and scale-aware grading cutoffs. |
 | **Persistence** | Browser `IndexedDB` + `localStorage` | Preserves uploaded workbooks and Power Query settings across reloads locally, plus stores custom named view bookmarks. |
-| **Statistical Core** | Custom TypeScript Math Engine | Computes mean, median, sample standard deviation, quartiles (Q1/Q3), Tukey 1.5×IQR outlier fences, adaptive histograms, Pearson $r$ matrices, and linear regression lines. |
-| **Visualization** | Recharts + Bespoke SVG Charts | Renders cross-filtered histograms, donuts, grouped/stacked bars, custom interactive Box-and-Whisker plots, and diverging correlation heatmaps. |
-| **Exports** | `modern-screenshot` + SheetJS + Blob API | Exports high-DPI 2× PNG page screenshots, cleaned/filtered `.xlsx` & `.csv` files, `_Measures.dax`, `PowerQuery_Transformations.pq`, and Power BI Theme `.json`. |
+| **Statistical Core** | Custom TypeScript Math Engine (`stats.ts`) | Computes mean, median, sample standard deviation, quartiles (Q1/Q3), Tukey 1.5×IQR outlier fences, adaptive histograms, Pearson $r$ matrices, and OLS linear trendlines. |
+| **ML & Hypothesis Engine** | Client-Side Predictive Core (`advancedStats.ts`) | Trains Ridge-regularized multiple linear regression models with one-hot encoding and 80/20 holdout validation (`Test R²`, `RMSE`, `MAE`), runs exact Welch’s two-sample *t*-tests (via regularized incomplete beta inversion & Cohen’s *d*), builds 1D/2D pivot cubes, and scores Z-score/IQR/grade-drop risk anomalies. |
+| **Visualization** | Recharts + Bespoke SVG Charts | Renders cross-filtered histograms, donuts, grouped/stacked bars, custom interactive Box-and-Whisker plots, diverging correlation heatmaps, validation scatters, and pivot matrices. |
+| **Exports** | `modern-screenshot` + SheetJS + Blob API | Exports high-DPI 2× PNG page screenshots, cleaned/filtered/pivot/advising `.xlsx` & `.csv` files, `_Measures.dax`, `PowerQuery_Transformations.pq`, and Power BI Theme `.json`. |
 
 ---
 
@@ -99,12 +100,24 @@ Everything runs **100% client-side in the browser** with zero backend infrastruc
 
 ## Advanced Analytics Suite
 
-In addition to the five core BI pages, the platform includes four self-service statistical and predictive modules running 100% client-side:
+Beyond the five executive BI pages, the sidebar provides four self-service predictive and statistical modules running **100% locally in the browser** with zero paid API keys—fully synchronized with the global slicer bar:
 
-- **ML Grade Prediction Simulator:** Trains a Ridge-regularized multiple linear regression model with one-hot categorical encoding and 80/20 holdout validation (`Test R²`, `RMSE`, `MAE`) directly on your uploaded dataset—automatically prioritizing Study Hours, Absences, and Parental Education when present—with interactive scenario sliders, 95% prediction intervals, factor contribution bars, and an Actual vs. Predicted validation scatter plot.
-- **Statistical Hypothesis Tester (A/B Cohort Comparison):** Runs an exact Welch’s two-sample *t*-test (`t`, Welch-Satterthwaite `df`, two-tailed `p-value`, 95% confidence interval, and Cohen’s *d* effect size) alongside a normalized distribution overlay between any two student cohorts.
-- **Ad-Hoc Pivot Table & Custom Chart Builder:** Self-service 1D/2D cross-tabulation supporting `Mean`, `Median`, `Count`, `Min`, `Max`, and `Std Dev` across heatmap-shaded matrices, grouped bars, line charts, and area charts, with direct Excel/CSV export.
-- **Outlier & Early-Warning Risk Triage:** Flags Tukey 1.5×IQR fence outliers, configurable Z-score anomalies, and steep grade drops (when prior grades exist) in a PII-protected advising queue exportable to `.xlsx` or `.csv`.
+### 6. Machine Learning Grade Prediction Simulator
+- **Client-Side Regression Training:** Fits a Ridge-regularized ordinary least squares (OLS) multiple linear regression model with standardized numeric predictors and one-hot categorical encoding directly on your filtered dataset.
+- **Smart Role Prioritization:** Automatically prioritizes **Study Hours / Time**, **Absences / Attendance**, and **Parental Education** whenever detected in the uploaded schema, transparently disclosing any absent fields while letting you toggle any eligible numeric or categorical predictors.
+- **Validation & Scenario Forecasting:** Reports 80/20 holdout **Test $R^2$**, **Training $R^2$**, **RMSE**, and **MAE**; provides interactive student profile sliders and dropdowns with live **95% prediction intervals**, per-feature contribution bars, standardized feature influence rankings, and an **Actual vs. Predicted** diagnostic scatter plot.
+
+### 7. Statistical Hypothesis Tester (A/B Cohort Comparison)
+- **Exact Welch’s Two-Sample *t*-Test:** Compares any two cohorts across any categorical dimension without assuming equal variances—calculating exact two-tailed *p*-values via the regularized incomplete beta function, Welch-Satterthwaite degrees of freedom ($df$), exact 95% confidence intervals, and **Cohen’s $d$** practical effect sizes (`Negligible`, `Small`, `Medium`, `Large`).
+- **Normalized Overlay Distribution:** Plots percentage-normalized histograms side-by-side so cohorts with unequal sample sizes compare fairly alongside a summary statistics table.
+
+### 8. Ad-Hoc Pivot Table & Custom Chart Builder
+- **Self-Service Cross-Tabulation:** Combine any categorical Row dimension, optional Column legend split, numeric measure, and 6 aggregations (`Mean`, `Median`, `Count`, `Min`, `Max`, `Std Dev`).
+- **4 Switchable Views & Direct Export:** Toggle seamlessly between a heatmap-shaded **Pivot Matrix** (with row, column, and grand totals) and interactive **Bar**, **Line**, or **Area** charts, or export the aggregated matrix directly to `.xlsx` or `.csv`.
+
+### 9. Outlier & Early-Warning Risk Triage
+- **Multi-Signal Anomaly Detection:** Flags **Tukey 1.5×IQR** lower/upper outliers, tunable **Z-score** anomalies ($1.5\sigma$–$3.0\sigma$), and **Steep Grade Drops** whenever a prior-term grade column exists.
+- **Advising Queue & Safe Export:** Displays a color-coded Z-score scatter map (`High Risk`, `Watch`, `High Outlier`) and a ranked, PII-masked advising queue exportable directly to `.xlsx` or `.csv`.
 
 ---
 
@@ -161,10 +174,15 @@ Inside the **Power BI Spec (.pbix)** tab, every artifact is generated dynamicall
 │   │   ├── Page3Factors.tsx       # Page 3: Factors Associated with Performance
 │   │   ├── Page4Groups.tsx        # Page 4: Student Profile & Group Comparison
 │   │   ├── Page5Insights.tsx      # Page 5: Key Insights & What-If Simulator
+│   │   ├── PageMlSimulator.tsx    # Advanced: Client-Side Ridge OLS ML Grade Simulator
+│   │   ├── PageAbTester.tsx       # Advanced: Welch's Two-Sample t-Test & Effect Size
+│   │   ├── PagePivotBuilder.tsx   # Advanced: Ad-Hoc Pivot Matrix & Custom Chart Builder
+│   │   ├── PageRiskTriage.tsx     # Advanced: Tukey IQR, Z-Score & Grade-Drop Triage
 │   │   ├── PowerBiSpecPage.tsx    # DAX, Power Query M, Theme JSON & .pbix guide
 │   │   └── SlicerBar.tsx          # Dynamic slicers, Data Labels toggle & Bookmarks
 │   ├── types/analytics.ts         # Core TypeScript domain models
 │   ├── utils/
+│   │   ├── advancedStats.ts       # Ridge OLS ML engine, Welch t-test, pivot & risk math
 │   │   ├── datasetEngine.ts       # CSV/Excel/URL ingestion, profiling & cleaning
 │   │   ├── exporters.ts           # Excel/CSV export & 2x PNG screenshot capture
 │   │   ├── powerBiGenerator.ts    # Dynamic DAX, Power Query M & Theme JSON generator

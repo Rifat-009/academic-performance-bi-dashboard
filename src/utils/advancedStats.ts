@@ -85,20 +85,23 @@ export function studentTTwoTailedP(tAbs: number, df: number): number {
   return Math.max(0, Math.min(1, regularizedIncompleteBeta(df / 2, 0.5, x)));
 }
 
-function approxCriticalT95(df: number): number {
-  // Accurate Wilson-Hilferty / Cornish-Fisher approximation for two-tailed alpha = 0.05
-  if (df <= 1) return 12.706;
-  if (df <= 2) return 4.303;
-  if (df <= 3) return 3.182;
-  if (df <= 4) return 2.776;
-  if (df <= 5) return 2.571;
-  if (df <= 10) return 2.228;
-  const z = 1.95996398454;
-  return (
-    z +
-    (z ** 3 + z) / (4 * df) +
-    (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * df * df)
-  );
+function exactCriticalT95(df: number): number {
+  if (!Number.isFinite(df) || df <= 0) return 1.96;
+  // Bisection on exact two-tailed Student-t p-value to solve P(|T_df| >= t) = 0.05
+  let lo = 1.95;
+  let hi = df < 1 ? 65 : df < 2 ? 15 : 5;
+  while (studentTTwoTailedP(hi, df) > 0.05 && hi < 1000) {
+    hi *= 2;
+  }
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    if (studentTTwoTailedP(mid, df) > 0.05) {
+      lo = mid;
+    } else {
+      hi = mid;
+    }
+  }
+  return (lo + hi) / 2;
 }
 
 export interface WelchTestResult {
@@ -189,7 +192,7 @@ export function computeWelchTTest(
     (varA / nA) ** 2 / (nA - 1) + (varB / nB) ** 2 / (nB - 1);
   const df = dfDen > 0 ? dfNum / dfDen : nA + nB - 2;
   const pValue = studentTTwoTailedP(Math.abs(tStat), df);
-  const tCrit = approxCriticalT95(df);
+  const tCrit = exactCriticalT95(df);
 
   return {
     groupA,

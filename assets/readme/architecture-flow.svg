@@ -40,12 +40,12 @@
     <rect width="246" height="154" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
     <rect width="246" height="30" rx="8" fill="#0F766E"/>
     <rect y="20" width="246" height="10" fill="#0F766E"/>
-    <text x="14" y="20" fill="#FFFFFF" font-size="11" font-weight="700">03. FIVE BI PAGES</text>
-    <text x="14" y="56" fill="#142B4A" font-size="12" font-weight="600">Interactive Statistical Engine</text>
-    <text x="14" y="78" fill="#475569" font-size="11">• Cross-filtered slicers &amp; bookmarks</text>
-    <text x="14" y="98" fill="#475569" font-size="11">• Box plots &amp; Pearson r heatmaps</text>
-    <text x="14" y="118" fill="#475569" font-size="11">• OLS trendlines &amp; drill-through</text>
-    <text x="14" y="138" fill="#0F766E" font-size="11" font-weight="600">• Live What-If threshold simulator</text>
+    <text x="14" y="20" fill="#FFFFFF" font-size="11" font-weight="700">03. BI &amp; ML ANALYTICS</text>
+    <text x="14" y="56" fill="#142B4A" font-size="12" font-weight="600">Statistical &amp; Predictive Engine</text>
+    <text x="14" y="78" fill="#475569" font-size="11">• 5 BI pages, box plots &amp; heatmaps</text>
+    <text x="14" y="98" fill="#475569" font-size="11">• Ridge OLS ML grade simulator</text>
+    <text x="14" y="118" fill="#475569" font-size="11">• Welch t-test &amp; ad-hoc pivot charts</text>
+    <text x="14" y="138" fill="#0F766E" font-size="11" font-weight="600">• Outlier risk triage &amp; What-If rules</text>
   </g>
 
   <!-- Arrow 3 -->

@@ -1,6 +1,6 @@
 {
   "name": "Student Academic Performance BI Dashboard",
-  "description": "Interactive five-page corporate Business Intelligence dashboard for inspecting, cleaning, and analyzing student academic performance datasets, complete with Power BI Desktop DAX, Power Query M, and theme exports.",
+  "description": "Interactive corporate Business Intelligence and predictive analytics platform for inspecting, cleaning, analyzing, and forecasting student academic performance datasets—with client-side ML regression, Welch A/B testing, ad-hoc pivot charts, risk triage, and Power BI Desktop DAX/M exports.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

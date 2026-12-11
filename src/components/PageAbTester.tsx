@@ -185,7 +185,13 @@ export const PageAbTester: React.FC<PageAbTesterProps> = ({
           <select
             id="ab-group-a"
             value={effectiveA}
-            onChange={(e) => setGroupA(e.target.value)}
+            onChange={(e) => {
+              const nextA = e.target.value;
+              if (nextA === effectiveB) {
+                setGroupB(effectiveA);
+              }
+              setGroupA(nextA);
+            }}
             className="h-9 px-3 rounded-md border border-[#2563EB] bg-[#EFF6FF] text-xs text-[#142B4A] font-medium min-w-[160px]"
           >
             {eligibleGroups.map((g) => (
@@ -306,6 +312,11 @@ export const PageAbTester: React.FC<PageAbTesterProps> = ({
               </p>
 
               <div className="h-[260px] w-full">
+                {overlayHistogram.length === 0 ? (
+                  <div className="h-full flex items-center justify-center text-xs text-[#64748B]">
+                    All selected records share the exact same {gradeCol} value; distribution spread is zero.
+                  </div>
+                ) : (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
                     data={overlayHistogram}
@@ -363,6 +374,7 @@ export const PageAbTester: React.FC<PageAbTesterProps> = ({
                     />
                   </BarChart>
                 </ResponsiveContainer>
+                )}
               </div>
             </div>
 

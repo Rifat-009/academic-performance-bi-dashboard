@@ -133,12 +133,19 @@ export const PageMlSimulator: React.FC<PageMlSimulatorProps> = ({
     setSimInputs((prev) => {
       const next: Record<string, number | string> = {};
       for (const f of model.features) {
-        if (prev[f.column] !== undefined) {
-          next[f.column] = prev[f.column];
-        } else if (f.kind === 'numeric') {
-          next[f.column] = Number(f.mean.toFixed(f.step < 1 ? 1 : 0));
+        const existing = prev[f.column];
+        if (f.kind === 'numeric') {
+          if (typeof existing === 'number' && Number.isFinite(existing)) {
+            next[f.column] = Math.min(f.max, Math.max(f.min, existing));
+          } else {
+            next[f.column] = Number(f.mean.toFixed(f.step < 1 ? 1 : 0));
+          }
         } else {
-          next[f.column] = f.baselineCategory;
+          if (typeof existing === 'string' && f.categories.includes(existing)) {
+            next[f.column] = existing;
+          } else {
+            next[f.column] = f.baselineCategory;
+          }
         }
       }
       return next;
@@ -263,9 +270,13 @@ export const PageMlSimulator: React.FC<PageMlSimulatorProps> = ({
           {/* Model Evaluation KPI Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <KpiCard
-              label="Holdout Test R²"
+              label={model.testN >= 3 ? 'Holdout Test R²' : 'In-Sample R²'}
               value={formatPct(Math.max(0, model.testR2) * 100, 1)}
-              sublabel="Variance explained on unseen 20%"
+              sublabel={
+                model.testN >= 3
+                  ? 'Variance explained on unseen 20%'
+                  : 'Evaluated on training set (n < 15)'
+              }
               tone={model.testR2 >= 0.5 ? 'teal' : model.testR2 >= 0.2 ? 'blue' : 'warning'}
             />
             <KpiCard
@@ -579,7 +590,7 @@ export const PageMlSimulator: React.FC<PageMlSimulatorProps> = ({
                     <XAxis
                       type="number"
                       dataKey="actual"
-                      domain={['auto', 'auto']}
+                      domain={[model.targetMin, model.targetMax]}
                       tick={{ fontSize: 11, fill: '#64748B' }}
                       label={{
                         value: `Actual ${targetCol}`,
@@ -591,8 +602,7 @@ export const PageMlSimulator: React.FC<PageMlSimulatorProps> = ({
                     />
                     <YAxis
                       type="number"
-                      dataKey="predicted"
-                      domain={['auto', 'auto']}
+                      domain={[model.targetMin, model.targetMax]}
                       tick={{ fontSize: 11, fill: '#64748B' }}
                     />
                     <Tooltip

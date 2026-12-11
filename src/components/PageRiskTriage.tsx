@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   CartesianGrid,
+  Cell,
   ReferenceLine,
   ResponsiveContainer,
   Scatter,
@@ -258,7 +259,10 @@ export const PageRiskTriage: React.FC<PageRiskTriageProps> = ({
             Flagged Records Map ({gradeCol} vs. Standardized Z-Score)
           </h2>
           <p className="text-xs text-[#64748B] mb-3">
-            Dashed lines mark ±{zThreshold.toFixed(1)}σ anomaly boundaries
+            Dashed lines mark ±{zThreshold.toFixed(1)}σ boundaries ·{' '}
+            <span className="text-[#DC2626] font-medium">High Risk</span> ·{' '}
+            <span className="text-[#B45309] font-medium">Watch</span> ·{' '}
+            <span className="text-[#0F766E] font-medium">High Outlier</span>
           </p>
 
           <div className="h-[235px] w-full">
@@ -311,10 +315,22 @@ export const PageRiskTriage: React.FC<PageRiskTriageProps> = ({
                   <Scatter
                     name="Flagged"
                     data={scatterPoints}
-                    fill="#DC2626"
-                    fillOpacity={0.75}
+                    fillOpacity={0.8}
                     isAnimationActive={false}
-                  />
+                  >
+                    {scatterPoints.map((pt) => (
+                      <Cell
+                        key={pt.rowIndex}
+                        fill={
+                          pt.severity === 'High Risk'
+                            ? '#DC2626'
+                            : pt.severity === 'Watch'
+                            ? '#F59E0B'
+                            : '#0F766E'
+                        }
+                      />
+                    ))}
+                  </Scatter>
                 </ScatterChart>
               </ResponsiveContainer>
             )}

@@ -18,6 +18,7 @@ import type { CleanRow, DatasetState, FilterState } from '../types/analytics';
 import { computePivotTable, type PivotAggregation } from '../utils/advancedStats';
 import { exportRowsToCsv, exportRowsToExcel } from '../utils/exporters';
 import { formatNum, getCategorizableColumns, getDynamicTitle } from '../utils/stats';
+import { ReportPageTooltip } from './CustomTooltip';
 
 interface PagePivotBuilderProps {
   dataset: DatasetState;
@@ -125,6 +126,32 @@ export const PagePivotBuilder: React.FC<PagePivotBuilderProps> = ({
   };
 
   const decimals = agg === 'count' ? 0 : 2;
+
+  const renderPivotTooltip = ({
+    active,
+    payload,
+    label,
+  }: {
+    active?: boolean;
+    payload?: ReadonlyArray<{ name?: string | number; value?: unknown }>;
+    label?: string | number;
+  }) => {
+    if (!active || !payload?.length) return null;
+    return (
+      <ReportPageTooltip
+        title={`${rowDim}: ${label ?? ''}`}
+        subtitle={`${AGG_LABELS[agg]} of ${valCol}`}
+        rows={payload.map((entry, idx) => ({
+          label: String(entry.name ?? ''),
+          value:
+            typeof entry.value === 'number'
+              ? formatNum(entry.value, decimals)
+              : String(entry.value ?? '—'),
+          emphasis: idx === 0 ? 'navy' : undefined,
+        }))}
+      />
+    );
+  };
 
   return (
     <div className="space-y-5">
@@ -381,7 +408,7 @@ export const PagePivotBuilder: React.FC<PagePivotBuilderProps> = ({
                     height={48}
                   />
                   <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
-                  <Tooltip />
+                  <Tooltip content={renderPivotTooltip} />
                   {pivot.colKeys.length > 1 && <Legend wrapperStyle={{ fontSize: '11px' }} />}
                   {pivot.colKeys.map((ck, i) => (
                     <Bar
@@ -405,7 +432,7 @@ export const PagePivotBuilder: React.FC<PagePivotBuilderProps> = ({
                     height={48}
                   />
                   <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
-                  <Tooltip />
+                  <Tooltip content={renderPivotTooltip} />
                   {pivot.colKeys.length > 1 && <Legend wrapperStyle={{ fontSize: '11px' }} />}
                   {pivot.colKeys.map((ck, i) => (
                     <Line
@@ -431,7 +458,7 @@ export const PagePivotBuilder: React.FC<PagePivotBuilderProps> = ({
                     height={48}
                   />
                   <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
-                  <Tooltip />
+                  <Tooltip content={renderPivotTooltip} />
                   {pivot.colKeys.length > 1 && <Legend wrapperStyle={{ fontSize: '11px' }} />}
                   {pivot.colKeys.map((ck, i) => (
                     <Area
