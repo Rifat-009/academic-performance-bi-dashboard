@@ -6,13 +6,13 @@
 
 **A schema-driven, five-page corporate Business Intelligence platform for inspecting, cleaning, analyzing, and modeling student academic performance datasets—built for zero-cost static deployment and seamless Microsoft Power BI Desktop integration.**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)](https://rifat-009.github.io/Dataset_Analyzer/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)](https://rifat-009.github.io/academic-performance-bi-dashboard/)
 [![React](https://img.shields.io/badge/React_19-142B4A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-142B4A?style=for-the-badge&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-0F766E?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Power BI Companion](https://img.shields.io/badge/Power_BI-DAX_%26_M_Export-F59E0B?style=for-the-badge&logo=powerbi&logoColor=white)](#power-bi-desktop-pbix-companion-exports)
 
-[Live Application](https://rifat-009.github.io/Dataset_Analyzer/) · [Architecture](#architecture--data-pipeline) · [Dashboard Pages](#five-interactive-dashboard-pages) · [Power BI Exports](#power-bi-desktop-pbix-companion-exports) · [Local Setup](#local-development--deployment)
+[Live Application](https://rifat-009.github.io/academic-performance-bi-dashboard/) · [Architecture](#architecture--data-pipeline) · [Dashboard Pages](#five-interactive-dashboard-pages) · [Power BI Exports](#power-bi-desktop-pbix-companion-exports) · [Local Setup](#local-development--deployment)
 
 </div>
 
@@ -175,8 +175,8 @@ Inside the **Power BI Spec (.pbix)** tab, every artifact is generated dynamicall
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Rifat-009/Dataset_Analyzer.git
-cd Dataset_Analyzer
+git clone https://github.com/Rifat-009/academic-performance-bi-dashboard.git
+cd academic-performance-bi-dashboard
 
 # 2. Install dependencies
 npm install
@@ -209,7 +209,7 @@ npm run dev
 **Arafatullah Rifat**  
 Data Analytics & Business Intelligence Portfolio  
 - GitHub: [@Rifat-009](https://github.com/Rifat-009)  
-- Live Project: [https://rifat-009.github.io/Dataset_Analyzer/](https://rifat-009.github.io/Dataset_Analyzer/)
+- Live Project: [https://rifat-009.github.io/academic-performance-bi-dashboard/](https://rifat-009.github.io/academic-performance-bi-dashboard/)
 
 ---
 
